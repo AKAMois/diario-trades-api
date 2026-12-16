@@ -45,7 +45,8 @@ class TradeController extends Controller
      */
     public function show(Trade $trade)
     {
-        //
+        //devolver/mostrar trade
+        return $trade;
     }
 
     /**
@@ -61,6 +62,8 @@ class TradeController extends Controller
      */
     public function destroy(Trade $trade)
     {
-        //
+        //borrar un trade
+        $trade->delete();
+        return response()->noContent();
     }
 }
