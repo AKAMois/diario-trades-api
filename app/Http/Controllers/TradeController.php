@@ -25,14 +25,14 @@ class TradeController extends Controller
         $datos = $request->validate([
             'par' => 'required|string',
             'direccion' => 'required|in:buy,sell',
-            'lote'=>'required|numeric',
-            'entrada'=>'required|numeric',
-            'stop_loss'=>'required|numeric',
-            'take_profit'=>'nullable|numeric',
-            'salida'=>'nullable|numeric',
-            'resultado'=>'nullable|numeric',
-            'fecha'=>'required|date',
-            'notas'=>'nullable|string'
+            'lote' => 'required|numeric',
+            'entrada' => 'required|numeric',
+            'stop_loss' => 'required|numeric',
+            'take_profit' => 'nullable|numeric',
+            'salida' => 'nullable|numeric',
+            'resultado' => 'nullable|numeric',
+            'fecha' => 'required|date',
+            'notas' => 'nullable|string'
         ]);
 
         $trade = Trade::create($datos);
@@ -54,7 +54,23 @@ class TradeController extends Controller
      */
     public function update(Request $request, Trade $trade)
     {
-        //
+        //editar / modificar datos existentes.
+        $datos = $request->validate([
+            'par' => 'sometimes|required|string',
+            'direccion' => 'sometimes|required|in:buy,sell',
+            'lote' => 'sometimes|required|numeric',
+            'entrada' => 'sometimes|required|numeric',
+            'stop_loss' => 'sometimes|required|numeric',
+            'take_profit' => 'nullable|numeric',
+            'salida' => 'nullable|numeric',
+            'resultado' => 'nullable|numeric',
+            'fecha' => 'sometimes|required|date',
+            'notas' => 'nullable|string'
+        ]);
+
+        $trade->update($datos);
+
+        return $trade;
     }
 
     /**
