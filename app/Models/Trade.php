@@ -9,5 +9,5 @@ class Trade extends Model
 {
     /** @use HasFactory<\Database\Factories\TradeFactory> */
     use HasFactory;
-    protected $fillable = ['par', 'direccion', 'lote', 'entrada', 'stop_loss', 'take_profit', 'salida', 'resultado', 'fecha', 'notas'];
+    protected $fillable = ['par', 'direccion', 'lote', 'entrada', 'stop_loss', 'take_profit', 'salida', 'resultado', 'fecha', 'notas','rr'];
 }
